@@ -11,6 +11,7 @@ import 'package:serveeasy_ios/features/booking_pages.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:serveeasy_ios/core/platform/native_channels.dart';
 import 'dart:async';
+import 'package:go_router/go_router.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key, this.initialIndex = 0});
@@ -221,8 +222,7 @@ class _ServiceCard extends StatelessWidget {
   Widget build(BuildContext context) => Card(
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-            onTap: () =>
-                Navigator.of(context).pushNamed('/services/${service.id}'),
+            onTap: () => context.push('/services/${service.id}'),
             child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
@@ -274,8 +274,7 @@ class ServiceDetailPage extends StatelessWidget {
           Text(service.description),
           const SizedBox(height: 24),
           FilledButton(
-              onPressed: () => Navigator.of(context)
-                  .pushNamed('/bookings/create', arguments: service),
+              onPressed: () => context.push('/bookings/create', extra: service),
               child: const Text('Book this service')),
         ]));
   }
