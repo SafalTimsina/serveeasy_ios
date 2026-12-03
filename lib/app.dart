@@ -74,6 +74,7 @@ class _ServeEasyAppState extends State<ServeEasyApp> {
       child: MaterialApp.router(
         title: 'ServeEasy',
         theme: AppTheme.light,
+        debugShowCheckedModeBanner: false,
         darkTheme: AppTheme.dark,
         themeMode: ThemeMode.system,
         routerConfig: appRouter,
