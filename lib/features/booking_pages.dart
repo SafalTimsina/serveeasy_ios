@@ -10,6 +10,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:serveeasy_ios/core/network/live_updates.dart';
+import 'package:go_router/go_router.dart';
 
 class BookingCreatePage extends StatefulWidget {
   const BookingCreatePage({super.key, required this.service});
@@ -71,8 +72,7 @@ class _BookingCreatePageState extends State<BookingCreatePage> {
                   await sl<NativeChannels>().requestNotificationPermission();
                   ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('Booking created')));
-                  Navigator.of(context)
-                      .pushReplacementNamed('/bookings/${booking.id}');
+                  context.go('/bookings/${booking.id}');
                 }
               },
               child: const Text('Confirm booking')),
@@ -163,8 +163,8 @@ class _BookingsPageState extends State<BookingsPage> {
                     subtitle: Text(
                         '${filtered[index].time} · ${filtered[index].status.name}'),
                     trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context)
-                        .pushNamed('/bookings/${filtered[index].id}'),
+                    onTap: () =>
+                        context.push('/bookings/${filtered[index].id}'),
                   ),
                 ));
           })),
