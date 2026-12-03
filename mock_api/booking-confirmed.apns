@@ -1,0 +1,12 @@
+{
+  "aps": {
+    "alert": {
+      "title": "Booking confirmed",
+      "body": "Premium Home Cleaning is confirmed."
+    },
+    "sound": "default",
+    "badge": 1
+  },
+  "booking_id": "b1",
+  "deep_link": "serveeasy://bookings/b1"
+}
