@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:serveeasy_ios/core/insets.dart';
 import 'package:serveeasy_ios/core/state/app_cubits.dart';
 import 'dart:async';
+import 'package:go_router/go_router.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -20,8 +21,7 @@ class _SplashPageState extends State<SplashPage> {
       if (!mounted) return;
       final authenticated = await context.read<AuthCubit>().restoreSession();
       if (!mounted) return;
-      Navigator.of(context)
-          .pushReplacementNamed(authenticated ? '/services' : '/login');
+      context.go(authenticated ? '/services' : '/login');
     });
   }
 
@@ -115,13 +115,13 @@ class _LoginPageState extends State<LoginPage> {
                                     .login(_email.text.trim(), _password.text);
                                 if (!mounted) return;
                                 setState(() => _loading = false);
-                                if (ok)
-                                  Navigator.of(context)
-                                      .pushReplacementNamed('/services');
-                                else
+                                if (ok) {
+                                  context.go('/services');
+                                } else {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                       const SnackBar(
                                           content: Text('Sign-in failed')));
+                                }
                               },
                         child: _loading
                             ? const SizedBox(
@@ -131,8 +131,7 @@ class _LoginPageState extends State<LoginPage> {
                                     CircularProgressIndicator(strokeWidth: 2))
                             : const Text('Sign in')),
                     TextButton(
-                        onPressed: () =>
-                            Navigator.of(context).pushNamed('/register'),
+                        onPressed: () => context.push('/register'),
                         child: const Text('Create an account')),
                   ]),
             )),
@@ -196,8 +195,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       final ok = await context
                           .read<AuthCubit>()
                           .register(_name.text, _email.text, _password.text);
-                      if (ok && context.mounted)
-                        Navigator.of(context).pushReplacementNamed('/services');
+                      if (ok && context.mounted) context.go('/services');
                     },
                     child: const Text('Register'),
                   ),
@@ -239,9 +237,7 @@ class ProfilePage extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: () async {
               await context.read<AuthCubit>().logout();
-              if (context.mounted)
-                Navigator.of(context)
-                    .pushNamedAndRemoveUntil('/login', (_) => false);
+              if (context.mounted) context.go('/login');
             },
             icon: const Icon(Icons.logout),
             label: const Text('Log out'),
