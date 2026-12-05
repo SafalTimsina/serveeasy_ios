@@ -262,7 +262,14 @@ class BookingDetailPage extends StatelessWidget {
       }
       final statusColor = _bookingStatusColor(booking.status);
       return Scaffold(
-          appBar: AppBar(title: const Text('Booking details')),
+          appBar: AppBar(
+            title: const Text('Booking details'),
+            leading: IconButton(
+              tooltip: 'Back to bookings',
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () => context.go('/bookings'),
+            ),
+          ),
           body: ListView(padding: AppInsets.page, children: [
             Container(
               padding: const EdgeInsets.all(18),
