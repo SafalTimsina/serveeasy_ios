@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:serveeasy_ios/features/app_pages.dart';
-import 'package:serveeasy_ios/core/state/app_cubits.dart';
-import 'package:serveeasy_ios/features/auth/data/mock_auth_repository.dart';
+import 'package:serveeasy_ios/features/auth/presentation/pages/auth_pages.dart';
+import 'package:serveeasy_ios/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:serveeasy_ios/features/auth/data/repositories/mock_auth_repository.dart';
 
 void main() {
   testWidgets('login form validates email and password', (tester) async {

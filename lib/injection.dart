@@ -1,8 +1,8 @@
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:serveeasy_ios/features/services/data/mock_repository.dart';
-import 'package:serveeasy_ios/features/bookings/data/mock_repository.dart';
-import 'package:serveeasy_ios/features/auth/data/mock_auth_repository.dart';
+import 'package:serveeasy_ios/features/services/data/repositories/mock_service_repository.dart';
+import 'package:serveeasy_ios/features/bookings/data/repositories/mock_booking_repository.dart';
+import 'package:serveeasy_ios/features/auth/data/repositories/mock_auth_repository.dart';
 import 'package:serveeasy_ios/core/platform/native_channels.dart';
 import 'package:serveeasy_ios/core/network/mock_api.dart';
 import 'package:serveeasy_ios/core/network/live_updates.dart';

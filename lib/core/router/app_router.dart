@@ -1,8 +1,9 @@
 import 'package:go_router/go_router.dart';
-import 'package:serveeasy_ios/features/app_pages.dart';
-import 'package:serveeasy_ios/features/service_pages.dart';
-import 'package:serveeasy_ios/features/booking_pages.dart';
-import 'package:serveeasy_ios/features/services/domain/service.dart';
+import 'package:serveeasy_ios/core/presentation/main_shell.dart';
+import 'package:serveeasy_ios/features/auth/presentation/pages/auth_pages.dart';
+import 'package:serveeasy_ios/features/services/presentation/pages/service_pages.dart';
+import 'package:serveeasy_ios/features/bookings/presentation/pages/booking_pages.dart';
+import 'package:serveeasy_ios/features/services/domain/entities/service_item.dart';
 
 class AppRoutes {
   static const splash = '/';

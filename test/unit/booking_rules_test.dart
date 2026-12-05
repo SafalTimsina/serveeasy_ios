@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:serveeasy_ios/features/bookings/domain/booking.dart';
+import 'package:serveeasy_ios/features/bookings/domain/entities/booking.dart';
 
 void main() {
   test('only pending and confirmed bookings can be cancelled', () {
@@ -20,7 +20,7 @@ void main() {
   });
 
   test('booking model parses status', () {
-    final booking = Booking.fromJson({
+    final booking = Booking.fromJson(const {
       'id': 'b1',
       'service_id': 's1',
       'service_name': 'Cleaning',

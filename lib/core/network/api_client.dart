@@ -19,7 +19,7 @@ class ApiClient {
       },
       onError: (error, handler) {
         if (error.response?.statusCode == 401) {
-          AppLogger('ApiClient').d('Unauthorized response');
+          const AppLogger('ApiClient').d('Unauthorized response');
         }
         handler.next(error);
       },

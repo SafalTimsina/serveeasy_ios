@@ -280,10 +280,11 @@ final class MapPlatformView: NSObject, FlutterPlatformView, MKMapViewDelegate {
     mapView.frame = frame
     mapView.delegate = self
     mapView.showsUserLocation = true
-    let center = CLLocationCoordinate2D(latitude: -33.8688, longitude: 151.2093)
+    let center = CLLocationCoordinate2D(latitude: 27.7172, longitude: 85.3240)
     mapView.setRegion(MKCoordinateRegion(center: center, latitudinalMeters: 5000, longitudinalMeters: 5000), animated: false)
-    let providers = [CLLocationCoordinate2D(latitude: -33.8688, longitude: 151.2093),
-                     CLLocationCoordinate2D(latitude: -33.8731, longitude: 151.2074)]
+    let providers = [CLLocationCoordinate2D(latitude: 27.7172, longitude: 85.3240),
+                     CLLocationCoordinate2D(latitude: 27.7215, longitude: 85.3188),
+                     CLLocationCoordinate2D(latitude: 27.7120, longitude: 85.3295)]
     for coordinate in providers {
       let annotation = MKPointAnnotation()
       annotation.coordinate = coordinate

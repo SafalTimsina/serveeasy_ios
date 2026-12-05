@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:serveeasy_ios/core/state/app_cubits.dart';
-import 'package:serveeasy_ios/features/booking_pages.dart';
-import 'package:serveeasy_ios/features/bookings/data/mock_repository.dart';
+import 'package:serveeasy_ios/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:serveeasy_ios/features/bookings/presentation/pages/booking_pages.dart';
+import 'package:serveeasy_ios/features/bookings/data/repositories/mock_booking_repository.dart';
 import 'package:hive/hive.dart';
 
 void main() {

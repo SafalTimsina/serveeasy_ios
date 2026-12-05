@@ -1,4 +1,4 @@
-import 'package:serveeasy_ios/features/auth/domain/entities.dart';
+import 'package:serveeasy_ios/features/auth/domain/entities/user.dart';
 
 class MockApiError implements Exception {
   const MockApiError(this.statusCode, this.message);

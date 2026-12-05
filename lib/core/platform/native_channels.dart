@@ -49,9 +49,10 @@ class NativeChannels {
     }
     final value =
         await _location.invokeMapMethod<Object?, Object?>('currentLocation');
-    if (value == null)
+    if (value == null) {
       throw const PlatformFailure(
           'LOCATION_UNAVAILABLE', 'Location unavailable');
+    }
     return {
       'latitude': (value['latitude'] as num).toDouble(),
       'longitude': (value['longitude'] as num).toDouble()

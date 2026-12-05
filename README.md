@@ -16,7 +16,7 @@ Real API:
 
 The app uses presentation, domain/state and data folders. Cubit is used for auth, service and booking state because it is concise for feature state, supports independent streams and scales with a repository per feature. The mock repositories provide realistic latency and in-memory sample data; Hive boxes cache service and booking summaries for offline reads. Live bookings use `WebSocketChannel` with exponential reconnect backoff.
 
-Native iOS modules use MethodChannel/EventChannel. Keychain stores the JWT. Core Location provides permission, one-shot location and streamed updates. MapKit is a `UiKitView` platform view. Push events are forwarded through the AppDelegate and an EventChannel.
+Native iOS modules use MethodChannel/EventChannel. Keychain stores the JWT. Core Location provides permission, one-shot location and streamed updates. iOS uses a MapKit `UiKitView`; web uses an interactive OpenStreetMap view centered in Kathmandu with service markers and a simple attribution label. Push events are forwarded through the AppDelegate and an EventChannel.
 
 ## Git history
 
