@@ -91,7 +91,11 @@ import UserNotifications
                                        @escaping (UNNotificationPresentationOptions) -> Void) {
     NotificationCenter.default.post(name: NSNotification.Name("ServeEasyPush"),
                                     object: notification.request.content.userInfo)
-    completionHandler([.banner, .sound, .badge])
+    if #available(iOS 14.0, *) {
+      completionHandler([.banner, .sound, .badge])
+    } else {
+      completionHandler([.alert, .sound, .badge])
+    }
   }
 
   override func userNotificationCenter(_ center: UNUserNotificationCenter,
@@ -171,7 +175,7 @@ final class LocationHandler: NSObject, CLLocationManagerDelegate, FlutterStreamH
       manager.requestWhenInUseAuthorization()
       result(nil)
     case "currentLocation":
-      switch manager.authorizationStatus {
+      switch authorizationStatus {
       case .denied, .restricted:
         result(FlutterError(code: "PERMISSION_DENIED", message: "Location permission denied", details: nil))
       default:
@@ -211,10 +215,27 @@ final class LocationHandler: NSObject, CLLocationManagerDelegate, FlutterStreamH
     eventSink?(FlutterError(code: "LOCATION_UNAVAILABLE", message: "Location unavailable", details: nil))
   }
 
-  func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-    if manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted {
+  private var authorizationStatus: CLAuthorizationStatus {
+    if #available(iOS 14.0, *) {
+      return manager.authorizationStatus
+    }
+    return CLLocationManager.authorizationStatus()
+  }
+
+  private func handleAuthorizationChange(_ status: CLAuthorizationStatus) {
+    if status == .denied || status == .restricted {
       eventSink?(FlutterError(code: "PERMISSION_DENIED", message: "Location permission denied", details: nil))
     }
+  }
+
+  // iOS 14+
+  func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+    handleAuthorizationChange(authorizationStatus)
+  }
+
+  // iOS 13 (not called on iOS 14+ when the method above is implemented)
+  func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+    handleAuthorizationChange(status)
   }
 }
 
@@ -226,38 +247,40 @@ final class PushStreamHandler: NSObject, FlutterStreamHandler {
     observer = NotificationCenter.default.addObserver(forName: NSNotification.Name("ServeEasyPush"), object: nil, queue: .main) { [weak self] notification in
       self?.sink?(notification.object)
     }
+    return nil
+  }
+  func onCancel(withArguments arguments: Any?) -> FlutterError? {
+    if let observer { NotificationCenter.default.removeObserver(observer) }
+    sink = nil
+    return nil
+  }
+}
 
-    final class DeepLinkStreamHandler: NSObject, FlutterStreamHandler {
-      static var pendingLink: String?
-      private var sink: FlutterEventSink?
-      private var observer: NSObjectProtocol?
-      func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
-        sink = events
-        observer = NotificationCenter.default.addObserver(
-          forName: NSNotification.Name("ServeEasyDeepLink"),
-          object: nil,
-          queue: .main
-        ) { [weak self] notification in
-          if let link = notification.object as? String {
-            self?.sink?(link)
-          }
-          if let pending = Self.pendingLink {
-            sink?(pending)
-            Self.pendingLink = nil
-          }
-        }
-        return nil
-      }
-      func onCancel(withArguments arguments: Any?) -> FlutterError? {
-        if let observer { NotificationCenter.default.removeObserver(observer) }
-        sink = nil
-        return nil
-      }
+final class DeepLinkStreamHandler: NSObject, FlutterStreamHandler {
+  static var pendingLink: String?
+  private var sink: FlutterEventSink?
+  private var observer: NSObjectProtocol?
+  func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
+    sink = events
+    // Deliver a link that arrived before Flutter started listening (cold start).
+    if let pending = Self.pendingLink {
+      events(pending)
+      Self.pendingLink = nil
+    }
+    observer = NotificationCenter.default.addObserver(
+      forName: NSNotification.Name("ServeEasyDeepLink"),
+      object: nil,
+      queue: .main
+    ) { [weak self] notification in
+      guard let self, let link = notification.object as? String else { return }
+      self.sink?(link)
+      Self.pendingLink = nil
     }
     return nil
   }
   func onCancel(withArguments arguments: Any?) -> FlutterError? {
     if let observer { NotificationCenter.default.removeObserver(observer) }
+    observer = nil
     sink = nil
     return nil
   }
